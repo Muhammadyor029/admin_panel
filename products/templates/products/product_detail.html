@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="img-fluid rounded shadow">
+            {% else %}
+                <img src="https://via.placeholder.com/500" class="img-fluid rounded">
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h1>{{ product.title }}</h1>
+            <p class="badge bg-primary fs-6">{{ product.category }}</p>
+            <h3 class="text-success">${{ product.price }}</h3>
+            <hr>
+            <p class="lead">{{ product.description }}</p>
+            <p class="text-muted small">Qoshilgan vaqt: {{ product.created_at }}</p>
+            <a href="{% url 'product_list' %}" class="btn btn-secondary">Orqaga qaytish</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Yangi mahsulot{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card p-4 mx-auto" style="max-width: 500px;">
+        <h4 class="mb-3 text-center">yangi Mahsulot qoshish</h4>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            {{ form.as_p }} <div class="d-flex justify-content-between mt-4">
+                <a href="{% url 'product_list' %}" class="btn btn-secondary">Orqaga</a>
+                <button type="submit" class="btn btn-success">Saqlash</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
